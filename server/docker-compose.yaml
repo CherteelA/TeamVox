@@ -1,0 +1,144 @@
+services:
+  mongo-db:
+    image: mongo
+    ports: 
+      - "${MDB_PORT}:${MDB_PORT}"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MDB_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MDB_PASSWORD}
+      - MONGO_INITDB_DATABASE=${MDB_DATABASE}
+    container_name: mongo_db
+    networks:
+      - dev
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  postgres-db:
+    image: postgres:14
+    ports:
+      - "${PG_PORT}:${PG_PORT}"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    container_name: postgers
+    networks:
+      - dev
+    restart: unless-stopped
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./bd.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+# микросервисы
+  main-service:
+    build:
+      context: ./TeamVox
+      dockerfile: Dockerfile
+    container_name: main_service
+    ports:
+      - "${PORT_MAIN_SERVICE}:${PORT_MAIN_SERVICE}"
+    networks:
+      - dev
+    environment:
+      - MDB_HOST=mongo-db          
+      - MDB_PORT=${MDB_PORT}
+      - MDB_DATABASE=${MDB_DATABASE}
+      - MDB_USERNAME=${MDB_USERNAME}
+      - MDB_PASSWORD=${MDB_PASSWORD}
+      - PG_PASSWORD=${POSTGRES_PASSWORD}
+      - PG_URL=${PG_URL}
+      - PG_USERNAME=${POSTGRES_USER} 
+      - SECRET=${SECRET}
+      - PORT=${PORT_MAIN_SERVICE}
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+      mongo-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  status-service:
+    build:
+      context: ./StatusServer
+      dockerfile: Dockerfile
+    container_name: status_service
+    ports:
+      - "${PORT_STATUS_SERVICE}:${PORT_STATUS_SERVICE}"
+    networks:
+      - dev
+    environment:
+      - MDB_HOST=mongo-db          
+      - MDB_PORT=${MDB_PORT}
+      - MDB_DATABASE=${MDB_DATABASE}
+      - MDB_USERNAME=${MDB_USERNAME}
+      - MDB_PASSWORD=${MDB_PASSWORD}
+      - PG_PASSWORD=${POSTGRES_PASSWORD}
+      - PG_URL=${PG_URL}
+      - PG_USERNAME=${POSTGRES_USER} 
+      - SECRET=${SECRET}
+      - VOICESERVER=${VOICESERVER}
+      - KEY=${KEY}
+      - PORT=${PORT_STATUS_SERVICE}
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+      mongo-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  invite-service:
+    build:
+      context: ./InvitationGenerator
+      dockerfile: Dockerfile
+    container_name: invite_service
+    ports:
+      - "${PORT_INVITE_SERVICE}:${PORT_INVITE_SERVICE}"
+    networks:
+      - dev
+    environment:
+      - PG_PASSWORD=${POSTGRES_PASSWORD}
+      - PG_URL=${PG_URL}
+      - PG_USERNAME=${POSTGRES_USER} 
+      - SECRET=${SECRET}
+      - PORT=${PORT_INVITE_SERVICE}
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  voice-service:
+    build:
+      context: ./VoiceServer
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT_VOICE_SERVICE}:${PORT_VOICE_SERVICE}"
+      - "${UDP_PORT}:${UDP_PORT}/udp"
+    networks:
+        - dev
+    container_name: voice_service
+    environment:
+      - UDP_PORT=${UDP_PORT}
+      - SECRET=${SECRET}
+      - KEY=${KEY}
+      - PORT=${PORT_VOICE_SERVICE}
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+  pg_data:
+
+networks:
+  dev:
+    driver: bridge

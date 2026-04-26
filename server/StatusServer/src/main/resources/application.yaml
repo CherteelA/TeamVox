@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: StatusServer
+  datasource:
+    url: ${PG_URL}
+    username: ${PG_USERNAME}
+    password: ${PG_PASSWORD}
+  mongodb:
+    host: ${MDB_HOST:localhost}
+    port: ${MDB_PORT:27017}
+    database: ${MDB_DATABASE:myapp}
+    authentication-database: admin
+    username: ${MDB_USERNAME:admin}
+    password: ${MDB_PASSWORD:777809}
+    representation:
+      uuid: standard
+
+server:
+  port: ${PORT:8083}
+
+app:
+  jwt:
+    secret: ${SECRET}
+  voiceServerUrl: ${VOICESERVER}
+  voiceServerKey: ${KEY}
+

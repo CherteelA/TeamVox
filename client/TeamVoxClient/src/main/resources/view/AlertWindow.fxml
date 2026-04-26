@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="122.0" prefWidth="232.0" style="-fx-background-radius: 111;" styleClass="main-bg" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.teamvox.teamvoxclient.controller.AlertWindowController">
+   <children>
+      <Label fx:id="message" alignment="CENTER" contentDisplay="CENTER" layoutX="-1.0" layoutY="29.0" prefHeight="32.0" prefWidth="232.0" textAlignment="CENTER" textFill="WHITE">
+         <font>
+            <Font name="Averia Gruesa Libre Regular" size="22.0" />
+         </font>
+      </Label>
+      <Button layoutX="100.0" layoutY="84.0" mnemonicParsing="false" onAction="#buttonClick" text="Ok" />
+   </children>
+</Pane>

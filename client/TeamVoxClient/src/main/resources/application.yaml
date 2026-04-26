@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: TeamVoxClient
+
+app:
+  mainService: ${mainService}
+  statusService: ${statusService}
+  inviteService: ${inviteService}
+  voiceService: ${voiceService}
+  nattyUrl: ${nattyUrl}
+  webSocketUrl: ${webSocketUrl}
+
+
+server:
+  port: 8085

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<Pane focusTraversable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="370.0" styleClass="main-bg" stylesheets="@../css/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.teamvox.teamvoxclient.controller.MainWindowController">
+   <children>
+      <StackPane layoutX="14.0" layoutY="14.0" prefHeight="90.0" prefWidth="122.0">
+         <children>
+            <ImageView fx:id="avatar" fitHeight="60.0" fitWidth="60.0" layoutX="1.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true" x="1.0" y="1.0" />
+            <Circle fill="#1f93ff00" radius="53.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="5.0" />
+         </children>
+      </StackPane>
+      <Label fx:id="username" layoutX="136.0" layoutY="38.0" prefHeight="22.0" prefWidth="188.0" textFill="WHITE">
+         <font>
+            <Font name="Averia Gruesa Libre Regular" size="30.0" />
+         </font>
+      </Label>
+      <Label fx:id="email" layoutX="136.0" layoutY="63.0" prefHeight="22.0" prefWidth="175.0" textFill="#8a8a8a">
+         <font>
+            <Font name="Averia Gruesa Libre Regular" size="14.0" />
+         </font>
+      </Label>
+      <Button layoutX="205.0" layoutY="95.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleSettings" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: white;" styleClass="icon-button" textFill="TRANSPARENT">
+         <graphic>
+            <ImageView fx:id="settings" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" />
+         </graphic>
+      </Button>
+      <Button layoutX="170.0" layoutY="95.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleHeadphoneClick" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: white;" styleClass="icon-button" textFill="TRANSPARENT">
+         <graphic>
+            <ImageView fx:id="headphone" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" />
+         </graphic>
+      </Button>
+      <Button layoutX="135.0" layoutY="95.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleMicroClick" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: white;" styleClass="icon-button" textFill="TRANSPARENT">
+         <graphic>
+            <ImageView fx:id="micro" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" />
+         </graphic>
+      </Button>
+      <ScrollPane fx:id="scrollPane" fitToWidth="true" hbarPolicy="NEVER" layoutX="2.0" layoutY="165.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="238.0" prefWidth="370.0" vbarPolicy="NEVER">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <TilePane fx:id="serverContainer" hgap="5.0" prefHeight="275.0" prefWidth="612.0" vgap="5.0">
+                     <padding>
+                        <Insets left="10.0" />
+                     </padding>
+                  </TilePane>
+                  <VBox fx:id="boxActive" prefHeight="200.0" prefWidth="100.0" visible="false">
+                     <children>
+                        <TilePane fx:id="activePane" hgap="10.0" prefHeight="200.0" prefWidth="200.0" vgap="10.0" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="8.0" left="6.0" top="8.0" />
+                     </VBox.margin></VBox>
+                  <VBox fx:id="boxOnline" prefHeight="200.0" prefWidth="100.0" visible="false">
+                     <children>
+                        <TilePane fx:id="onlinePane" hgap="10.0" prefHeight="200.0" prefWidth="200.0" vgap="10.0" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="8.0" left="6.0" top="8.0" />
+                     </VBox.margin></VBox>
+                  <VBox fx:id="boxOffline" prefHeight="200.0" prefWidth="100.0" visible="false">
+                     <children>
+                        <TilePane fx:id="offlinePane" hgap="10.0" prefHeight="200.0" prefWidth="200.0" vgap="10.0" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="8.0" left="6.0" top="8.0" />
+                     </VBox.margin></VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+      <Button fx:id="addServerButton" layoutX="240.0" layoutY="95.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#addServer" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: white;" styleClass="icon-button" textFill="TRANSPARENT">
+         <graphic>
+            <ImageView fx:id="addImg" fitHeight="31.0" fitWidth="31.0" pickOnBounds="true" preserveRatio="true" />
+         </graphic>
+      </Button>
+      <Button fx:id="backToServersButton" layoutX="324.0" layoutY="26.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#backToServersClick" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: white;" styleClass="icon-button" textFill="TRANSPARENT">
+         <graphic>
+            <ImageView fx:id="backToServers" fitHeight="31.0" fitWidth="31.0" pickOnBounds="true" preserveRatio="true" />
+         </graphic>
+      </Button>
+      <Button fx:id="phoneButton" layoutX="240.0" layoutY="95.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#phoneButtonClick" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: white;" styleClass="icon-button" textFill="TRANSPARENT" visible="false">
+         <graphic>
+            <ImageView fx:id="phone" fitHeight="31.0" fitWidth="31.0" pickOnBounds="true" preserveRatio="true" />
+         </graphic>
+      </Button>
+      <Button fx:id="createServerButton" layoutX="275.0" layoutY="95.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#createServer" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: white;" styleClass="icon-button" textFill="TRANSPARENT">
+         <graphic>
+            <ImageView fx:id="createServerImg" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" />
+         </graphic>
+      </Button>
+      <Button fx:id="addUserLink" layoutX="337.0" layoutY="95.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#createLink" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: white;" styleClass="icon-button" textFill="TRANSPARENT">
+         <graphic>
+            <ImageView fx:id="addUserImg" fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true" />
+         </graphic>
+      </Button>
+      <Label fx:id="serverName" alignment="CENTER" layoutX="33.0" layoutY="127.0" prefHeight="16.0" prefWidth="321.0" textFill="WHITE" visible="false">
+         <font>
+            <Font name="Averia Gruesa Libre Regular" size="30.0" />
+         </font>
+      </Label>
+      <Label fx:id="copiedLabel" visible="false" alignment="CENTER" layoutX="157.0" layoutY="7.0" prefHeight="25.0" prefWidth="97.0" style="-fx-background-color: #8c8b8b; -fx-background-radius: 5;" text="Copied!" textFill="WHITE">
+         <font>
+            <Font name="Averia Gruesa Libre Regular" size="22.0" />
+         </font>
+      </Label>
+   </children>
+</Pane>

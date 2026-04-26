@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: TeamVox
+  datasource:
+    url: ${PG_URL}
+    username: ${PG_USERNAME}
+    password: ${PG_PASSWORD}
+  jpa:
+    open-in-view: false
+  mongodb:
+    host: ${MDB_HOST:localhost}
+    port: ${MDB_PORT:27017}
+    database: ${MDB_DATABASE:myapp}
+    authentication-database: admin
+    username: ${MDB_USERNAME:admin}
+    password: ${MDB_PASSWORD:777809}
+    representation:
+      uuid: standard
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    secret: ${SECRET}
+    jwtExpirationMs: 900000 #15 мин
+

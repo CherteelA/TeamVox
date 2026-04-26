@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: VoiceServer
+
+server:
+  port: ${PORT:8084}
+
+voice-server:
+  udp-port: ${UDP_PORT:9999}
+
+
+app:
+  jwt:
+    secret: ${SECRET}
+  statusKey: ${KEY}

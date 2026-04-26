@@ -1,0 +1,38 @@
+@font-face {
+    font-family: 'Averia Gruesa Libre';
+    src: url('../fonts/AveriaGruesaLibre-Regular.ttf');
+}
+
+.root {
+    -fx-font-family: 'Averia Gruesa Libre';
+}
+
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+
+
+.main-bg {
+    -fx-background-image: url('../images/backGroundImage.png');
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+}
+
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 13;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+
+}
